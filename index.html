@@ -4,6 +4,12 @@
 <meta name="claude:search" content="Web masážního salonu Masáže Háša v Teplicích. Návštěvník si prohlédne nabídku masáží na interaktivním 3D modelu těla, ceník, přečte si o masérovi a najde telefon, adresu a formulář. Meruňková a petrolejová, velké fotografie, vlnitý předěl podle loga.">
 <meta name="description" content="Provozuji profesionální masážní salon v Teplicích specializující se na různé typy masáží pro uvolnění těla a mysli.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://hasamasaze.cz/">
+<meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ"><meta property="og:site_name" content="Masáže Háša">
+<meta property="og:title" content="Masáže Háša, Teplice"><meta property="og:description" content="Provozuji profesionální masážní salon v Teplicích specializující se na různé typy masáží pro uvolnění těla a mysli."><meta property="og:url" content="https://hasamasaze.cz/">
+<meta property="og:image" content="https://hasamasaze.cz/nahled.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4b98f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "@id": "https://hasamasaze.cz/#salon", "name": "Masáže Háša", "description": "Provozuji profesionální masážní salon v Teplicích specializující se na různé typy masáží pro uvolnění těla a mysli.", "url": "https://hasamasaze.cz/", "telephone": "+420722141677", "image": ["https://hasamasaze.cz/nahled.jpg", "https://hasamasaze.cz/masaz.jpg"], "logo": "https://hasamasaze.cz/logo.png", "priceRange": "340–840 Kč", "currenciesAccepted": "CZK", "address": {"@type": "PostalAddress", "streetAddress": "Kollárova 11 (budova Báňské projekty)", "postalCode": "415 01", "addressLocality": "Teplice", "addressCountry": "CZ"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Ceník", "itemListElement": [{"@type": "Offer", "price": 400, "priceCurrency": "CZK", "itemOffered": {"@type": "Service", "name": "Záda a šíje"}}, {"@type": "Offer", "price": 400, "priceCurrency": "CZK", "itemOffered": {"@type": "Service", "name": "Nohy (+ hýždě)"}}, {"@type": "Offer", "price": 340, "priceCurrency": "CZK", "itemOffered": {"@type": "Service", "name": "Plosky nohou"}}, {"@type": "Offer", "price": 400, "priceCurrency": "CZK", "itemOffered": {"@type": "Service", "name": "Ruce"}}, {"@type": "Offer", "price": 840, "priceCurrency": "CZK", "itemOffered": {"@type": "Service", "name": "Celková masáž"}}]}}</script>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap">
 <style>
@@ -21,6 +27,9 @@ a{color:inherit}img{max-width:100%;display:block}
 .btn:hover{background:var(--hot);border-color:var(--hot);color:#fff}
 .btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.three>div,.serv h2,.serv .txt>p,#body,.price h2,.price dl>div,.len>*,.me img,.me .t,.con .l,form{animation:nastup linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,220px)}
+@keyframes nastup{from{opacity:0;transform:translateY(28px)}}}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -47,7 +56,7 @@ header .btn{min-height:44px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:820px){.hero{display:flex;flex-direction:column-reverse}.say{padding:26px 18px 52px;align-self:stretch}.hero .ph{height:46vh;min-height:300px;clip-path:url(#wave2)}}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="wave" clipPathUnits="objectBoundingBox"><path d="M.2 0C-.12 .3 .36 .62 .1 1H1V0Z"/></clipPath><clipPath id="wave2" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.88C.68 1.1 .36 .76 0 .97Z"/></clipPath></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="wave" clipPathUnits="objectBoundingBox"><path d="M.2 0C-.12 .3 .36 .62 .1 1H1V0Z"/></clipPath><clipPath id="pasek" clipPathUnits="objectBoundingBox"><path d="M0 .13C.32 -.05 .64 .2 1 .02V.88C.68 1.06 .36 .8 0 .98Z"/></clipPath><clipPath id="wave2" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.88C.68 1.1 .36 .76 0 .97Z"/></clipPath></svg>
 <section class="hero" id="uvod"><div class="say"><h1>Relaxace pro tělo a mysl</h1>
 <p>Provozuji profesionální masážní salon v Teplicích specializující se na různé typy masáží pro uvolnění těla a mysli. Nabízím přátelské a příjemné prostředí pro relaxaci a regeneraci. Přijďte si ke mně odpočinout a nabrat novou energii.</p>
 <div class="acts"><a class="btn" href="#kontakt">Kontakt</a><a class="btn line" href="#o-mne">O mně</a></div></div>
@@ -55,7 +64,9 @@ header .btn{min-height:44px}
 
 <style>
 .why{background:var(--petrol);color:#fff}
+.why{position:relative;padding-bottom:clamp(80px,10vw,150px)}
 .why .in{display:grid;gap:52px;justify-items:start}
+.vlna{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(34px,5vw,72px);display:block}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
 .three h3{font-size:clamp(26px,2.5vw,33px);margin-bottom:16px;color:var(--skin)}
 .why .btn{background:var(--skin);border-color:var(--skin);color:var(--ink)}.why .btn:hover{background:#fff;border-color:#fff}
@@ -65,21 +76,26 @@ header .btn{min-height:44px}
 <div><h3>Profesionální přístup</h3><p>"Profesionální přístup zahrnuje efektivitu a respekt k přáním a potřebám klientů"</p></div>
 <div><h3>Individuální přístup ke každému zákazníkovi</h3><p>"Individuální přístup ke každému zákazníkovi je klíčový pro vytvoření trvalého a spokojeného vztahu."</p></div>
 <div><h3>Kvalitní masážní techniky</h3><p>"Kvalitní masážní techniky jsou bránou k relaxaci, odstranění napětí a zlepšení celkového zdraví a pohody."</p></div>
-</div><a class="btn" href="#sluzby">Kompletní nabídka služeb</a></div></section>
+</div><a class="btn" href="#sluzby">Kompletní nabídka služeb</a></div><svg class="vlna" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C32-3 64 15 100 2V10H0Z" fill="#fff"/></svg></section>
 
 <style>
 .serv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:36px clamp(32px,7vw,110px);align-items:center}
 .serv .txt{display:grid;gap:24px}
 .list{list-style:none;margin:8px 0 0;padding:0}
-.list button{width:100%;min-height:62px;display:flex;align-items:center;gap:16px;padding:8px 4px;border:0;border-bottom:1px solid #0d2c3333;background:none;color:inherit;font:400 clamp(22px,2.4vw,29px) "Playfair Display",serif;text-align:left;cursor:pointer;transition:padding .25s}
-.list button::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--hot);flex:none;transition:background .25s}
+.list button[aria-pressed]{width:100%;min-height:62px;display:flex;align-items:center;gap:16px;padding:8px 4px;border:0;border-bottom:1px solid #0d2c3333;background:none;color:inherit;font:400 clamp(22px,2.4vw,29px) "Playfair Display",serif;text-align:left;cursor:pointer;transition:padding .25s}
+.list button[aria-pressed]::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--hot);flex:none;transition:background .25s}
 .list button[aria-pressed=true]{padding-left:14px}.list button[aria-pressed=true]::before{background:var(--hot)}
+.det{padding:4px 4px 24px 46px;border-bottom:1px solid #0d2c3333;display:grid;gap:14px}
+.det[hidden]{display:none}.list li:has(.det:not([hidden])) button[aria-pressed]{border-bottom:0}
+.det .r{display:flex;align-items:center;gap:22px}.det strong{font:400 32px/1 "Playfair Display",serif;font-variant-numeric:lining-nums}
+.btn.sm{min-height:44px;padding:0 20px;font-size:16px}
 #body{position:relative;justify-self:center;height:min(800px,calc(100vh - 110px));min-height:560px;aspect-ratio:604/1400}
 #body img,#body svg{position:absolute;inset:0;width:100%;height:100%}
 #body .z{opacity:0;transition:opacity .45s}#body .z.on{opacity:1}
 #body polygon{fill:transparent;cursor:pointer}
-.wide{height:clamp(260px,44vw,560px);background:url(plosky.jpg) 50% 28%/cover}
-@media(max-width:820px){.serv .in{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.serv .txt{display:contents}.serv .list{order:3;margin:0}#body{order:2;height:450px;min-height:0}.list button{min-height:54px}}
+.pas{background:linear-gradient(var(--pale) 50%,var(--skin) 50%)}
+.wide{clip-path:url(#pasek);height:clamp(260px,44vw,560px);background:url(plosky.jpg) 50% 28%/cover}
+@media(max-width:820px){.serv .in{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.serv .txt{display:contents}.serv .list{order:3;margin:0}#body{order:2;height:450px;min-height:0}.list button[aria-pressed]{min-height:54px}.det{padding-left:18px}}
 </style>
 <section class="band serv" id="sluzby"><div class="in"><div class="txt"><h2>Profesionální masáže v Teplicích</h2>
 <p>Mé masáže jsou zaměřeny na relaxaci a odpočinek pro vaše tělo i mysl. Nabízím několik druhů masáží, od klasických relaxačních po revitalizační masáže. Navštivte mě v Teplicích a dopřejte si zasloužený odpočinek.</p>
@@ -91,22 +107,22 @@ header .btn{min-height:44px}
 .price{background:var(--pale)}
 .price .in{display:grid;gap:clamp(40px,5vw,72px)}
 .price dl{margin:clamp(24px,3vw,40px) 0 0;border-top:1px solid #0d2c3340}
-.price dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:6px clamp(20px,4vw,56px);align-items:baseline;padding:22px 0;border-bottom:1px solid #0d2c3340}
+.price dl div{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,6fr) auto auto;gap:6px clamp(20px,4vw,56px);align-items:baseline;padding:22px 0;border-bottom:1px solid #0d2c3340}
 .price dt,.price .kc{font:400 clamp(23px,2.4vw,30px)/1.2 "Playfair Display",serif}
 .price dd{margin:0}.price .kc{font-size:clamp(25px,2.8vw,36px);font-variant-numeric:lining-nums;white-space:nowrap;text-align:right}
 .len{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,90px)}
 .len h3{font-size:clamp(25px,2.4vw,31px);margin-bottom:18px}
 .len ul{margin:0;padding:0;list-style:none;display:grid;gap:16px}
 .len li{position:relative;padding-left:28px}.len li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--hot)}
-@media(max-width:820px){.price dl div{grid-template-columns:minmax(0,1fr) auto}.price dl div dd:nth-of-type(1){grid-column:1/-1;grid-row:2}.price .kc{grid-column:2;grid-row:1}.len{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.price dl div{grid-template-columns:minmax(0,1fr) auto}.price .obj{grid-column:1/-1;margin-top:8px;justify-self:start}.price dl div dd:first-of-type{grid-column:1/-1;grid-row:2}.price .kc{grid-column:2;grid-row:1}.len{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="cenik"><div class="in"><div><h2>Ceník</h2>
 <dl>
-<div><dt>Záda a šíje</dt><dd>Klasická relaxační masáž je tradiční technika, která pomáhá uvolnit napětí v těle a zlepšit celkový pocit pohody.</dd><dd class="kc">400&nbsp;Kč</dd></div>
-<div><dt>Nohy (+ hýždě)</dt><dd>Masáž pomáhá uvolnit unavené nohy, zlepšuje cirkulaci a navozuje pocit lehkosti.</dd><dd class="kc">400&nbsp;Kč</dd></div>
-<div><dt>Plosky nohou</dt><dd>Zaměřuje se na reflexní body chodidel a přispívá k hluboké relaxaci a regeneraci celého těla.</dd><dd class="kc">340&nbsp;Kč</dd></div>
-<div><dt>Ruce</dt><dd>Ulevuje od bolesti a napětí v ramenech a pažích, předloktích a dlaních, zejména při práci na počítači nebo fyzické zátěži.</dd><dd class="kc">400&nbsp;Kč</dd></div>
-<div><dt>Celková masáž</dt><dd>Masáž celého těla přináší fyzické, duševní a emocionální benefity, jako je uvolnění svalů, snížení stresu a napětí a zlepšení krevního oběhu. Pomáhá zmírňovat bolesti celého těla, detoxikuje organizmus a podporuje lepší kvalitu spánku.</dd><dd class="kc">840&nbsp;Kč</dd></div>
+<div><dt>Záda a šíje</dt><dd>Klasická relaxační masáž je tradiční technika, která pomáhá uvolnit napětí v těle a zlepšit celkový pocit pohody.</dd><dd class="kc">400&nbsp;Kč</dd><dd class="obj"><button class="btn line sm" type="button" data-o="Záda a šíje" aria-label="Objednat: Záda a šíje">Objednat</button></dd></div>
+<div><dt>Nohy (+ hýždě)</dt><dd>Masáž pomáhá uvolnit unavené nohy, zlepšuje cirkulaci a navozuje pocit lehkosti.</dd><dd class="kc">400&nbsp;Kč</dd><dd class="obj"><button class="btn line sm" type="button" data-o="Nohy (+ hýždě)" aria-label="Objednat: Nohy (+ hýždě)">Objednat</button></dd></div>
+<div><dt>Plosky nohou</dt><dd>Zaměřuje se na reflexní body chodidel a přispívá k hluboké relaxaci a regeneraci celého těla.</dd><dd class="kc">340&nbsp;Kč</dd><dd class="obj"><button class="btn line sm" type="button" data-o="Plosky nohou" aria-label="Objednat: Plosky nohou">Objednat</button></dd></div>
+<div><dt>Ruce</dt><dd>Ulevuje od bolesti a napětí v ramenech a pažích, předloktích a dlaních, zejména při práci na počítači nebo fyzické zátěži.</dd><dd class="kc">400&nbsp;Kč</dd><dd class="obj"><button class="btn line sm" type="button" data-o="Ruce" aria-label="Objednat: Ruce">Objednat</button></dd></div>
+<div><dt>Celková masáž</dt><dd>Masáž celého těla přináší fyzické, duševní a emocionální benefity, jako je uvolnění svalů, snížení stresu a napětí a zlepšení krevního oběhu. Pomáhá zmírňovat bolesti celého těla, detoxikuje organizmus a podporuje lepší kvalitu spánku.</dd><dd class="kc">840&nbsp;Kč</dd><dd class="obj"><button class="btn line sm" type="button" data-o="Celková masáž" aria-label="Objednat: Celková masáž">Objednat</button></dd></div>
 </dl></div>
 <div class="len"><p>Profesionální masáž jednotlivých partií těla nemusí trvat hodinu, protože její délka závisí na konkrétních potřebách klienta a typu masáže. Někdy stačí kratší masáž zaměřená na určitou oblast, jako záda, šíje, nohy či ruce, která běžně trvá 25-30 minut a stále je velmi účinná<em>*</em>. Naopak, v některých případech mohou být delší masáže kontraproduktivní z hlediska regenerace, uvolnění/zpevnění jednotlivých svalů, šlach a úponů.</p>
 <div><h3><em>*</em> Důvody pro kratší masáž</h3><ul>
@@ -114,7 +130,7 @@ header .btn{min-height:44px}
 <li><b>Individuální potřeby:</b> Každý klient a jeho tělo jsou jiné. Masér vždy přizpůsobí délku masáže aktuálnímu stavu klienta, jeho potřebám a cílům.</li>
 <li><b>Délka podle typu masáže:</b> Klasická celková masáž trvá obvykle 70 - 80 minut, ale například masáž částečná (např. záda nebo nohy) je vhodná a účinná v délce 20 - 25 minut.</li>
 <li><b>Účinky přetrvávají:</b> Účinky masáže přetrvávají v těle i po skončení procedury, a to v rozmezí 2 - 3 dnů.</li></ul></div></div></div></section>
-<div class="wide" role="img" aria-label="Masáž plosky nohy"></div>
+<div class="pas"><div class="wide" role="img" aria-label="Masáž plosky nohy"></div></div>
 
 <style>
 .me{background:var(--skin)}
@@ -146,13 +162,26 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 <div><h3>Masáže Háša</h3><p><a href="https://mapy.cz/zakladni?q=Koll%C3%A1rova%2011%2C%20Teplice" target="_blank" rel="noopener">Kollárova 11 (budova Báňské projekty)<br>415 01 Teplice</a></p></div></div>
 <form id="f"><label for="jmeno">Jméno a příjmení<input id="jmeno" autocomplete="name" required></label><label for="mail">E-mail<input id="mail" type="email" autocomplete="email"></label><label for="zprava">Zpráva<textarea id="zprava" required></textarea></label><button class="btn" id="odeslat">Odeslat</button><p id="stav" role="status">Zpráva se otevře v telefonu jako předvyplněná SMS.</p></form></div></section>
 </main>
-<style>#hlaska{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border:2px solid var(--skin);border-radius:16px;padding:14px 20px;font-weight:500;text-align:center}#hlaska[hidden]{display:none}</style>
+<style>.lista{display:none}
+@media(max-width:820px){header .btn{display:none}.brand{margin:auto}.lista{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #0d2c3326}.lista .btn{padding:0 10px}body{padding-bottom:calc(71px + env(safe-area-inset-bottom,0px))}#hlaska{bottom:92px!important}}
+#hlaska{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border:2px solid var(--skin);border-radius:16px;padding:14px 20px;font-weight:500;text-align:center}#hlaska[hidden]{display:none}</style>
+<div class="lista"><a class="btn" href="tel:+420722141677">Zavolat</a><a class="btn line" href="sms:+420722141677">Napsat SMS</a></div>
 <div id="hlaska" role="status" hidden></div>
 <footer><div class="in"><span>Masáže Háša</span><span>Obrázky poskytl <a href="https://pexels.com" target="_blank" rel="noopener">Pexels</a></span></div></footer>
 <script>{
 const telo=document.getElementById('body');
-const bs=[...document.querySelectorAll('.list button')],ps=[...telo.querySelectorAll('.z')];
-const pick=s=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));ps.forEach(p=>p.classList.toggle('on',s==='all'||p.dataset.p===s))};
+const bs=[...document.querySelectorAll('.list button[aria-pressed]')],ps=[...telo.querySelectorAll('.z')];
+// Popis a cena ve Službách se berou přímo z Ceníku, takže stačí měnit jen ten.
+const radky=[...document.querySelectorAll('#cenik dl>div')];
+const dets=bs.map((b,i)=>{const z=radky[i],d=document.createElement('div');d.className='det';d.hidden=true;
+const p=document.createElement('p');p.textContent=z.querySelector('dd').textContent;
+const r=document.createElement('div');r.className='r';const c=document.createElement('strong');c.textContent=z.querySelector('.kc').textContent;
+const o=z.querySelector('[data-o]').cloneNode(true);o.classList.remove('line');r.append(c,o);d.append(p,r);b.after(d);return d});
+let auto='';
+document.querySelectorAll('[data-o]').forEach(o=>o.addEventListener('click',()=>{const t=document.getElementById('zprava'),v='Dobrý den, mám zájem o masáž: '+o.dataset.o+'.';
+if(!t.value.trim()||t.value===auto){t.value=v;auto=v}else if(!t.value.includes(v))t.value+='\n'+v;t.dispatchEvent(new Event('input',{bubbles:true}));
+document.getElementById(innerWidth<821?'f':'kontakt').scrollIntoView();if(matchMedia('(pointer:fine)').matches)document.getElementById('jmeno').focus({preventScroll:true})}));
+const pick=s=>{bs.forEach((b,i)=>dets[i].hidden=b.dataset.s!==s);bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));ps.forEach(p=>p.classList.toggle('on',s==='all'||p.dataset.p===s))};
 bs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.s)));telo.querySelectorAll('polygon').forEach(p=>p.addEventListener('click',()=>pick(p.dataset.p)));pick('back');
 // V náhledu uvnitř jiné stránky prohlížeč volání blokuje, proto se číslo zkopíruje. Na samostatném webu se normálně vytočí.
 let cas;
@@ -162,7 +191,7 @@ vid.addEventListener('playing',()=>vid.classList.add('on'));
 const hraj=()=>{if(klid.matches){vid.pause();vid.classList.remove('on')}else{vid.muted=true;vid.play().catch(()=>{})}};
 klid.addEventListener('change',hraj);hraj();
 const hl=document.getElementById('hlaska');
-if(self!==top)document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();let ok=true;
+if(self!==top)document.querySelectorAll('a[href^="tel:"],a[href^="sms:"]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();let ok=true;
 try{await navigator.clipboard.writeText('+420722141677')}catch{ok=false}
 hl.textContent='+420 722 141 677'+(ok?' – číslo je zkopírované':'');hl.hidden=false;clearTimeout(cas);cas=setTimeout(()=>hl.hidden=true,4000)}));
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=i=>document.getElementById(i).value.trim();

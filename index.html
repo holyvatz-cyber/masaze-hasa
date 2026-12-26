@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8">
 <title>Masáže Háša</title>
-<meta name="claude:search" content="Web masážního salonu Masáže Háša v Teplicích. Návštěvník si prohlédne nabídku masáží na interaktivní kresbě těla, přečte si o masérovi a najde telefon, adresu a formulář. Meruňková a petrolejová, velké fotografie, vlnitý předěl podle loga.">
+<meta name="claude:search" content="Web masážního salonu Masáže Háša v Teplicích. Návštěvník si prohlédne nabídku masáží na interaktivním 3D modelu těla, přečte si o masérovi a najde telefon, adresu a formulář. Meruňková a petrolejová, velké fotografie, vlnitý předěl podle loga.">
 <meta name="description" content="Provozuji profesionální masážní salon v Teplicích specializující se na různé typy masáží pro uvolnění těla a mysli.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.png">
@@ -74,28 +74,19 @@ header .btn{min-height:44px}
 .list button{width:100%;min-height:62px;display:flex;align-items:center;gap:16px;padding:8px 4px;border:0;border-bottom:1px solid #0d2c3333;background:none;color:inherit;font:400 clamp(22px,2.4vw,29px) "Playfair Display",serif;text-align:left;cursor:pointer;transition:padding .25s}
 .list button::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--hot);flex:none;transition:background .25s}
 .list button[aria-pressed=true]{padding-left:14px}.list button[aria-pressed=true]::before{background:var(--hot)}
-#body{width:100%;max-height:680px;display:block}
-#body [data-p]{fill:#f7cba9;cursor:pointer;transition:fill .3s}
-#body [data-p].on{fill:#e8763c}
-#body .d{fill:none;stroke:#0d2c33;stroke-opacity:.28;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+#body{position:relative;justify-self:center;height:min(800px,calc(100vh - 110px));min-height:560px;aspect-ratio:604/1400}
+#body img,#body svg{position:absolute;inset:0;width:100%;height:100%}
+#body .z{opacity:0;transition:opacity .45s}#body .z.on{opacity:1}
+#body polygon{fill:transparent;cursor:pointer}
 .wide{height:clamp(260px,44vw,560px);background:url(plosky.jpg) 50% 28%/cover}
-@media(max-width:820px){.serv .in{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.serv .txt{display:contents}.serv .list{order:3;margin:0}#body{order:2;height:360px}.list button{min-height:54px}}
+@media(max-width:820px){.serv .in{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.serv .txt{display:contents}.serv .list{order:3;margin:0}#body{order:2;height:450px;min-height:0}.list button{min-height:54px}}
 </style>
 <section class="band serv" id="sluzby"><div class="in"><div class="txt"><h2>Profesionální masáže v Teplicích</h2>
 <p>Mé masáže jsou zaměřeny na relaxaci a odpočinek pro vaše tělo i mysl. Nabízím několik druhů masáží, od klasických relaxačních po revitalizační masáže. Navštivte mě v Teplicích a dopřejte si zasloužený odpočinek.</p>
 <ul class="list"><li><button data-s="back" aria-pressed="true">Záda a šíje</button></li><li><button data-s="legs" aria-pressed="false">Nohy (+ hýždě)</button></li><li><button data-s="feet" aria-pressed="false">Plosky nohou</button></li><li><button data-s="arms" aria-pressed="false">Ruce</button></li><li><button data-s="all" aria-pressed="false">Celková masáž</button></li></ul></div>
-<svg id="body" viewBox="-150 -14 300 652" role="img" aria-label="Kresba těla na masážním lehátku s vyznačenou masírovanou oblastí">
-<rect x="-128" y="68" width="256" height="562" rx="30" fill="#0d2c33"/><rect x="-128" y="62" width="256" height="560" rx="30" fill="#11444e"/>
-<rect x="-46" y="-8" width="92" height="96" rx="40" fill="#0d2c33"/>
-<g id="half"><path data-p="back" d="M0 70H15C14 96 20 104 42 109C60 113 69 122 70 140C67 170 57 190 54 216C50 246 48 264 53 285H0Z"/>
-<path data-p="arms" d="M64 114C85 120 90 146 91 176C93 206 101 234 103 262C109 284 112 302 108 320C104 336 93 334 91 320C89 304 89 290 84 268C77 240 74 212 71 184C68 168 74 154 74 140C74 128 71 120 64 114Z"/>
-<path data-p="legs" d="M1 289H54C64 310 64 336 60 366C57 400 52 424 48 450C52 476 47 506 38 540H17C12 506 9 480 12 450C9 420 5 392 3 356L1 350Z"/>
-<path data-p="feet" d="M16 544H39C41 560 47 574 44 588C40 600 17 600 14 588C11 574 15 560 16 544Z"/>
-<path class="d" d="M22 140C40 146 44 164 32 184M4 348C22 360 44 354 56 340M17 448Q30 454 43 448M20 584Q30 576 40 584"/></g>
-<use href="#half" transform="scale(-1 1)"/>
-<path class="d" d="M0 112V268"/>
-<ellipse cx="0" cy="42" rx="30" ry="38" fill="#5b2f1d"/><path d="M-20 26C-8 10 12 10 21 28M-24 44C-10 28 12 28 24 46" fill="none" stroke="#8a4d31" stroke-width="2.5" stroke-linecap="round"/><circle cx="0" cy="30" r="15" fill="#6f3b25"/><path d="M-9 28C-4 18 8 20 9 31" fill="none" stroke="#a0603f" stroke-width="2.5" stroke-linecap="round"/>
-</svg></div></section>
+<div id="body" role="img" aria-label="Tělo na masážním lehátku s vyznačenou masírovanou oblastí">
+<img src="telo.webp" alt="" width="604" height="1400"><img class="z" data-p="back" src="telo-back.webp" alt=""><img class="z" data-p="legs" src="telo-legs.webp" alt=""><img class="z" data-p="feet" src="telo-feet.webp" alt=""><img class="z" data-p="arms" src="telo-arms.webp" alt="">
+<svg viewBox="0 0 776 1800" aria-hidden="true"><polygon data-p="legs" points="571,684 469,671 262,675 208,683 201,1042 236,1045 244,1139 224,1306 256,1516 281,1508 298,1519 298,1447 357,1048 418,1046 449,1233 455,1330 478,1455 478,1518 493,1508 519,1515 551,1305 531,1141 539,1045 570,1045 578,872"/><polygon data-p="feet" points="489,1510 477,1523 470,1585 453,1641 455,1683 463,1690 474,1685 476,1666 483,1692 490,1689 492,1667 496,1688 504,1685 506,1661 515,1678 519,1664 529,1661 535,1635 530,1556 519,1516"/><polygon data-p="feet" points="277,1509 256,1516 244,1561 240,1636 246,1661 256,1664 260,1678 269,1660 271,1685 281,1686 283,1667 285,1689 292,1692 300,1666 300,1683 312,1690 320,1683 322,1641 305,1585 297,1519"/><polygon data-p="arms" points="238,358 213,379 194,409 140,645 142,827 152,887 167,916 172,910 162,875 179,809 169,792 199,678 205,620 259,457 220,410"/><polygon data-p="arms" points="536,357 555,409 516,458 571,623 575,674 605,783 597,811 613,876 603,910 608,916 623,887 633,827 635,645 581,409 563,380"/><polygon data-p="back" points="349,225 339,305 245,352 222,401 225,418 260,455 258,490 271,536 279,612 265,674 510,674 496,627 501,556 517,491 515,455 553,412 542,369 524,348 439,309 430,290 434,249 428,226"/></svg></div></div></section>
 <div class="wide" role="img" aria-label="Masáž plosky nohy"></div>
 
 <style>
@@ -132,11 +123,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 <div id="hlaska" role="status" hidden></div>
 <footer><div class="in"><span>Masáže Háša</span><span>Obrázky poskytl <a href="https://pexels.com" target="_blank" rel="noopener">Pexels</a></span></div></footer>
 <script>{
-const svg=document.getElementById('body'),half=document.getElementById('half'),m=half.cloneNode(true);
-m.removeAttribute('id');m.setAttribute('transform','scale(-1 1)');svg.querySelector('use').replaceWith(m);
-const bs=[...document.querySelectorAll('.list button')],ps=[...svg.querySelectorAll('[data-p]')];
+const telo=document.getElementById('body');
+const bs=[...document.querySelectorAll('.list button')],ps=[...telo.querySelectorAll('.z')];
 const pick=s=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));ps.forEach(p=>p.classList.toggle('on',s==='all'||p.dataset.p===s))};
-bs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.s)));ps.forEach(p=>p.addEventListener('click',()=>pick(p.dataset.p)));pick('back');
+bs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.s)));telo.querySelectorAll('polygon').forEach(p=>p.addEventListener('click',()=>pick(p.dataset.p)));pick('back');
 // V náhledu uvnitř jiné stránky prohlížeč volání blokuje, proto se číslo zkopíruje. Na samostatném webu se normálně vytočí.
 let cas;
 // Fotka zůstává pod videem jako záloha; při vypnutých animacích se video nespustí.

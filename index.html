@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8">
 <title>Masáže Háša</title>
-<meta name="claude:search" content="Web masážního salonu Masáže Háša v Teplicích. Návštěvník si prohlédne nabídku masáží na interaktivním 3D modelu těla, přečte si o masérovi a najde telefon, adresu a formulář. Meruňková a petrolejová, velké fotografie, vlnitý předěl podle loga.">
+<meta name="claude:search" content="Web masážního salonu Masáže Háša v Teplicích. Návštěvník si prohlédne nabídku masáží na interaktivním 3D modelu těla, ceník, přečte si o masérovi a najde telefon, adresu a formulář. Meruňková a petrolejová, velké fotografie, vlnitý předěl podle loga.">
 <meta name="description" content="Provozuji profesionální masážní salon v Teplicích specializující se na různé typy masáží pro uvolnění těla a mysli.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.png">
@@ -34,7 +34,7 @@ header .btn{min-height:44px}
 @media(max-width:420px){.brand{font-size:21px;gap:6px}.brand img{width:44px;height:43px}header .btn{padding:0 14px;font-size:15px}}
 </style>
 <header><div class="in"><a class="brand" href="#uvod"><img src="logo.png" alt="">Masáže Háša</a>
-<nav aria-label="Menu"><a href="#sluzby">Služby</a><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a></nav>
+<nav aria-label="Menu"><a href="#sluzby">Služby</a><a href="#cenik">Ceník</a><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a></nav>
 <a class="btn" href="tel:+420722141677">722 141 677</a></div></header>
 <main>
 <style>
@@ -87,6 +87,33 @@ header .btn{min-height:44px}
 <div id="body" role="img" aria-label="Tělo na masážním lehátku s vyznačenou masírovanou oblastí">
 <img src="telo.webp" alt="" width="604" height="1400"><img class="z" data-p="back" src="telo-back.webp" alt=""><img class="z" data-p="legs" src="telo-legs.webp" alt=""><img class="z" data-p="feet" src="telo-feet.webp" alt=""><img class="z" data-p="arms" src="telo-arms.webp" alt="">
 <svg viewBox="0 0 776 1800" aria-hidden="true"><polygon data-p="legs" points="571,684 469,671 262,675 208,683 201,1042 236,1045 244,1139 224,1306 256,1516 281,1508 298,1519 298,1447 357,1048 418,1046 449,1233 455,1330 478,1455 478,1518 493,1508 519,1515 551,1305 531,1141 539,1045 570,1045 578,872"/><polygon data-p="feet" points="489,1510 477,1523 470,1585 453,1641 455,1683 463,1690 474,1685 476,1666 483,1692 490,1689 492,1667 496,1688 504,1685 506,1661 515,1678 519,1664 529,1661 535,1635 530,1556 519,1516"/><polygon data-p="feet" points="277,1509 256,1516 244,1561 240,1636 246,1661 256,1664 260,1678 269,1660 271,1685 281,1686 283,1667 285,1689 292,1692 300,1666 300,1683 312,1690 320,1683 322,1641 305,1585 297,1519"/><polygon data-p="arms" points="238,358 213,379 194,409 140,645 142,827 152,887 167,916 172,910 162,875 179,809 169,792 199,678 205,620 259,457 220,410"/><polygon data-p="arms" points="536,357 555,409 516,458 571,623 575,674 605,783 597,811 613,876 603,910 608,916 623,887 633,827 635,645 581,409 563,380"/><polygon data-p="back" points="349,225 339,305 245,352 222,401 225,418 260,455 258,490 271,536 279,612 265,674 510,674 496,627 501,556 517,491 515,455 553,412 542,369 524,348 439,309 430,290 434,249 428,226"/></svg></div></div></section>
+<style>
+.price{background:var(--pale)}
+.price .in{display:grid;gap:clamp(40px,5vw,72px)}
+.price dl{margin:clamp(24px,3vw,40px) 0 0;border-top:1px solid #0d2c3340}
+.price dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:6px clamp(20px,4vw,56px);align-items:baseline;padding:22px 0;border-bottom:1px solid #0d2c3340}
+.price dt,.price .kc{font:400 clamp(23px,2.4vw,30px)/1.2 "Playfair Display",serif}
+.price dd{margin:0}.price .kc{font-size:clamp(25px,2.8vw,36px);font-variant-numeric:lining-nums;white-space:nowrap;text-align:right}
+.len{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,90px)}
+.len h3{font-size:clamp(25px,2.4vw,31px);margin-bottom:18px}
+.len ul{margin:0;padding:0;list-style:none;display:grid;gap:16px}
+.len li{position:relative;padding-left:28px}.len li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--hot)}
+@media(max-width:820px){.price dl div{grid-template-columns:minmax(0,1fr) auto}.price dl div dd:nth-of-type(1){grid-column:1/-1;grid-row:2}.price .kc{grid-column:2;grid-row:1}.len{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band price" id="cenik"><div class="in"><div><h2>Ceník</h2>
+<dl>
+<div><dt>Záda a šíje</dt><dd>Klasická relaxační masáž je tradiční technika, která pomáhá uvolnit napětí v těle a zlepšit celkový pocit pohody.</dd><dd class="kc">390&nbsp;Kč</dd></div>
+<div><dt>Nohy (+ hýždě)</dt><dd>Masáž pomáhá uvolnit unavené nohy, zlepšuje cirkulaci a navozuje pocit lehkosti.</dd><dd class="kc">390&nbsp;Kč</dd></div>
+<div><dt>Plosky nohou</dt><dd>Zaměřuje se na reflexní body chodidel a přispívá k hluboké relaxaci a regeneraci celého těla.</dd><dd class="kc">340&nbsp;Kč</dd></div>
+<div><dt>Ruce</dt><dd>Ulevuje od bolesti a napětí v ramenech a pažích, předloktích a dlaních, zejména při práci na počítači nebo fyzické zátěži.</dd><dd class="kc">390&nbsp;Kč</dd></div>
+<div><dt>Celková masáž</dt><dd>Masáž celého těla přináší fyzické, duševní a emocionální benefity, jako je uvolnění svalů, snížení stresu a napětí a zlepšení krevního oběhu. Pomáhá zmírňovat bolesti celého těla, detoxikuje organizmus a podporuje lepší kvalitu spánku.</dd><dd class="kc">790&nbsp;Kč</dd></div>
+</dl></div>
+<div class="len"><p>Profesionální masáž jednotlivých partií těla nemusí trvat hodinu, protože její délka závisí na konkrétních potřebách klienta a typu masáže. Někdy stačí kratší masáž zaměřená na určitou oblast, jako záda, šíje, nohy či ruce, která běžně trvá 25-30 minut a stále je velmi účinná<em>*</em>. Naopak, v některých případech mohou být delší masáže kontraproduktivní z hlediska regenerace, uvolnění/zpevnění jednotlivých svalů, šlach a úponů.</p>
+<div><h3><em>*</em> Důvody pro kratší masáž</h3><ul>
+<li><b>Částečná masáž:</b> Pokud potřebujete ošetřit pouze jednu partii, například záda, šíje, ruce či nohy, postačí kratší masáž s cílenými hmaty.</li>
+<li><b>Individuální potřeby:</b> Každý klient a jeho tělo jsou jiné. Masér vždy přizpůsobí délku masáže aktuálnímu stavu klienta, jeho potřebám a cílům.</li>
+<li><b>Délka podle typu masáže:</b> Klasická celková masáž trvá obvykle 70 - 80 minut, ale například masáž částečná (např. záda nebo nohy) je vhodná a účinná v délce 20 - 25 minut.</li>
+<li><b>Účinky přetrvávají:</b> Účinky masáže přetrvávají v těle i po skončení procedury, a to v rozmezí 2 - 3 dnů.</li></ul></div></div></div></section>
 <div class="wide" role="img" aria-label="Masáž plosky nohy"></div>
 
 <style>
@@ -116,7 +143,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 <section class="band con" id="kontakt"><div class="in"><div class="l"><h2>Kontakt</h2>
 <p>Pro objednání masáže nebo další informace mě můžete kontaktovat na telefonním čísle</p>
 <a class="tel" href="tel:+420722141677">+420 722 141 677</a>
-<div><h3>Masáže Háša</h3><p><a href="https://mapy.cz/zakladni?q=Koll%C3%A1rova%2011%2C%20Teplice" target="_blank" rel="noopener">Kollárova 11, Teplice, 415 01</a></p></div></div>
+<div><h3>Masáže Háša</h3><p><a href="https://mapy.cz/zakladni?q=Koll%C3%A1rova%2011%2C%20Teplice" target="_blank" rel="noopener">Kollárova 11 (budova Báňské projekty)<br>415 01 Teplice</a></p></div></div>
 <form id="f"><label for="jmeno">Jméno a příjmení<input id="jmeno" autocomplete="name" required></label><label for="mail">E-mail<input id="mail" type="email" autocomplete="email"></label><label for="zprava">Zpráva<textarea id="zprava" required></textarea></label><button class="btn" id="odeslat">Odeslat</button><p id="stav" role="status">Zpráva se otevře v telefonu jako předvyplněná SMS.</p></form></div></section>
 </main>
 <style>#hlaska{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border:2px solid var(--skin);border-radius:16px;padding:14px 20px;font-weight:500;text-align:center}#hlaska[hidden]{display:none}</style>

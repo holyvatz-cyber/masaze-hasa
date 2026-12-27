@@ -153,7 +153,7 @@ header .btn{min-height:44px}
 form{display:grid;gap:18px;background:var(--pale);padding:clamp(22px,3vw,40px);border-radius:24px}
 label{display:grid;gap:6px;font-weight:600}
 input,textarea{width:100%;font:400 17px/1.5 Figtree,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #0d2c3380;border-radius:12px;padding:12px 14px;min-height:50px}textarea{min-height:130px;resize:vertical}
-form p{font-size:15px}form .btn{justify-self:start}
+form p{font-size:15px}form .btn{justify-self:start}.btn:disabled{opacity:.55;cursor:default}#stav{font-size:17px;font-weight:600;padding:14px 18px;border-radius:12px;background:#fff;border:2px solid var(--petrol)}#stav.ne{border-color:var(--hot)}
 footer{background:var(--ink);color:#fff;padding:30px max(5vw,18px);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 @media(max-width:820px){.con .in{grid-template-columns:minmax(0,1fr)}}
@@ -163,7 +163,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 <a class="tel" href="tel:+420722141677">+420 722 141 677</a>
 <a class="mail" href="mailto:pemete@seznam.cz">pemete@seznam.cz</a>
 <div><h3>Masáže Háša</h3><p><a href="https://mapy.cz/zakladni?q=Koll%C3%A1rova%2011%2C%20Teplice" target="_blank" rel="noopener">Kollárova 11 (budova Báňské projekty)<br>415 01 Teplice</a></p></div></div>
-<form id="f"><label for="jmeno">Jméno a příjmení<input id="jmeno" autocomplete="name" required></label><label for="mail">E-mail<input id="mail" type="email" autocomplete="email"></label><label for="zprava">Zpráva<textarea id="zprava" required></textarea></label><button class="btn" id="odeslat">Odeslat</button><p id="stav" role="status">Zpráva se otevře v telefonu jako předvyplněná SMS.</p></form></div></section>
+<form id="f"><label for="jmeno">Jméno a příjmení<input id="jmeno" autocomplete="name" required></label><label for="mail">E-mail<input id="mail" type="email" autocomplete="email" required></label><label for="zprava">Zpráva<textarea id="zprava" required></textarea></label><button class="btn" id="odeslat">Odeslat</button><input id="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><p id="stav" role="status" hidden></p><p>Odesláním souhlasíte s tím, že vaše údaje použiji k vyřízení objednávky nebo dotazu. Zprávu doručuje služba FormSubmit.</p></form></div></section>
 </main>
 <style>.lista{display:none}
 @media(max-width:820px){header .btn{display:none}.brand{margin:auto}.lista{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #0d2c3326}.lista .btn{padding:0 10px}body{padding-bottom:calc(71px + env(safe-area-inset-bottom,0px))}#hlaska{bottom:92px!important}}
@@ -197,9 +197,16 @@ const hl=document.getElementById('hlaska');
 if(self!==top)document.querySelectorAll('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]').forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();let ok=true;
 try{await navigator.clipboard.writeText(a.protocol==='mailto:'?a.pathname:'+420722141677')}catch{ok=false}
 hl.textContent=(a.protocol==='mailto:'?a.pathname:'+420 722 141 677')+(ok?' – zkopírováno':'');hl.hidden=false;clearTimeout(cas);cas=setTimeout(()=>hl.hidden=true,4000)}));
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=i=>document.getElementById(i).value.trim();
-location.href='sms:+420722141677?&body='+encodeURIComponent([v('zprava'),v('jmeno'),v('mail')].filter(Boolean).join('\n'));
-document.getElementById('stav').textContent='Pokud se SMS neotevřela, zavolejte prosím na +420 722 141 677.'});
+// Zprávy doručuje na e-mail služba FormSubmit.
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),v=i=>g(i).value.trim(),b=g('odeslat'),st=g('stav');
+const rekni=(t,ne)=>{st.textContent=t;st.classList.toggle('ne',!!ne);st.hidden=false};
+if(g('web').value||b.disabled)return;b.disabled=true;b.textContent='Odesílám…';st.hidden=true;
+try{const o=await fetch('https://formsubmit.co/ajax/pemete@seznam.cz',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({_subject:'Zpráva z webu hasamasaze.cz',_template:'table',name:v('jmeno'),email:v('mail'),message:v('zprava')})});
+const d=await o.json();if(!o.ok||String(d.success)!=='true')throw new Error(d.message);
+e.target.reset();rekni('Děkuji, zpráva je odeslaná. Ozvu se vám co nejdříve.')}
+catch(x){console.warn('Formulář:',x.message);rekni('Zprávu se nepodařilo odeslat. Zavolejte prosím nebo napište SMS na +420 722 141 677.',1)}
+b.disabled=false;b.textContent='Odeslat'});
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['jmeno','mail','zprava'];h?.snapshot(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));h?.ready?.(d=>ids.forEach(i=>{if(d?.[i])$(i).value=d[i]}))</script>
 </body></html>

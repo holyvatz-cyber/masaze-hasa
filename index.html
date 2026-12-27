@@ -201,11 +201,11 @@ hl.textContent=(a.protocol==='mailto:'?a.pathname:'+420 722 141 677')+(ok?' – 
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),v=i=>g(i).value.trim(),b=g('odeslat'),st=g('stav');
 const rekni=(t,ne)=>{st.textContent=t;st.classList.toggle('ne',!!ne);st.hidden=false};
 if(g('web').value||b.disabled)return;b.disabled=true;b.textContent='Odesílám…';st.hidden=true;
-try{const o=await fetch('https://formsubmit.co/ajax/pemete@seznam.cz',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+try{const o=await fetch('https://formsubmit.co/ajax/pemete@seznam.cz',{method:'POST',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json',Accept:'application/json'},
 body:JSON.stringify({_subject:'Zpráva z webu hasamasaze.cz',_template:'table',name:v('jmeno'),email:v('mail'),message:v('zprava')})});
 const d=await o.json();if(!o.ok||String(d.success)!=='true')throw new Error(d.message);
 e.target.reset();rekni('Děkuji, zpráva je odeslaná. Ozvu se vám co nejdříve.')}
-catch(x){console.warn('Formulář:',x.message);rekni('Zprávu se nepodařilo odeslat. Zavolejte prosím nebo napište SMS na +420 722 141 677.',1)}
+catch(x){console.warn('Formulář:',x.message);rekni('Odeslání se nepodařilo potvrdit. Zavolejte prosím na +420 722 141 677, nebo ',1);const m=document.createElement('a');m.textContent='pošlete zprávu ze svého e-mailu';m.href='mailto:pemete@seznam.cz?subject='+encodeURIComponent('Zpráva z webu hasamasaze.cz')+'&body='+encodeURIComponent(v('zprava')+'\n\n'+v('jmeno'));st.append(m,'.')}
 b.disabled=false;b.textContent='Odeslat'});
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['jmeno','mail','zprava'];h?.snapshot(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));h?.ready?.(d=>ids.forEach(i=>{if(d?.[i])$(i).value=d[i]}))</script>
